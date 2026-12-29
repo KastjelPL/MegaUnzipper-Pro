@@ -1,151 +1,111 @@
 [ENGLISH](https://github.com/KastjelPL/MegaUnzipper-Pro/blob/main/README.md) | [POLISH](https://github.com/KastjelPL/MegaUnzipper-Pro/blob/main/README_PL.md)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/logo.jpg" alt="Logo">
+  <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/logo.jpg" alt="MegaUnzipper Pro Logo">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/hero.jpg" alt="Hero">
+  <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/hero.jpg" alt="MegaUnzipper Pro Hero">
 </p>
 
 <p align="center">
-  <a href="https://megadesign.pl/megadesign/megaunzipper/">
-    <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/btn-download.png" alt="Download">
+  <a href="https://megaunzipper.megadesign.pl/">
+    <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/btn-download.png" alt="Generate & Download">
   </a>
 </p>
 
-# 📦 MegaUnzipper Pro
+# 📦 MegaUnzipper Pro v2.0.0
 
-**MegaUnzipper Pro** is an advanced, professional web-based tool for server-side archive extraction, remote downloading, and software deployment directly on PHP/FTP servers. The application consists of a responsive configuration companion wizard (built with React and TypeScript) and a generated, optimized, and 100% standalone **`unzipper_pro.php`** script designed for deployment on target web hosts.
+**MegaUnzipper Pro v2.0.0** is a lightweight, zero-dependency (**pure HTML, CSS & Vanilla JS**) online generator that compiles a hardened, standalone **`unzipper_pro.php`** script for fast server-side archive extraction, recursive CHMOD management, remote file downloads, and 1-click CMS deployments.
 
-No more slow, file-by-file FTP transfers of large CMS scripts. With MegaUnzipper Pro, you can download and extract any archive or CMS in a matter of seconds.
+🌐 **Live Generator:** [https://megaunzipper.megadesign.pl](https://megaunzipper.megadesign.pl/)
 
----
-
-## ⚡ Quick Start
-
-Don't want to run the generator? We've included a ready-to-use, pre-generated script **`unzipper_pro-EN-1.2.0.php`** directly in the repository for quick testing!
-
-*   **Download link**: [unzipper_pro-EN-1.2.0.php](https://github.com/KastjelPL/MegaUnzipper-Pro/blob/main/unzipper_pro-EN-1.2.0.php)
-*   **Password**: `admin`
-*   **Settings**: All optional security features (Safe Extraction, etc.) are **enabled**.
+No Node.js, no build tools, no external CDNs, and no slow file-by-file FTP uploads. Generate your secured `unzipper_pro.php` directly in your browser, upload it to your hosting, extract or deploy in seconds, and click **Self-Destruct** when done.
 
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/generator.jpg" alt="Generator">
+  <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/generator.jpg" alt="MegaUnzipper Pro v2.0 Generator">
 </p>
 
-## 🚀 Key Features of `unzipper_pro.php`
+## ✨ What's New in v2.0.0
 
-The generated `unzipper_pro.php` is a single-file, lightweight administration panel featuring the following modules:
+* **100% Pure HTML / CSS / Vanilla JS**: Completely rebuilt without Node.js, React, or Vite. Drop the files onto any HTTPS hosting and it works immediately.
+* **Zero External Fonts & CDNs**: Both the generator website and the generated `unzipper_pro.php` use system fonts only — faster load times, full offline support, and zero URL leakage via `Referer`.
+* **Real-Time Progress & Detailed Result Modals**: Session locks are released before long operations (`session_write_close()`), so progress bars update live (`0% → 100%` with file/byte counters) and transition smoothly into a detailed summary pop-up showing exactly what was extracted, packed, installed, or blocked (with an **OK** confirmation button).
+* **Dedicated Cards for Remote URL & 1-Click CMS Installer**: Split into two clear, independent modules in a pure single-language interface matching the language chosen during generation.
+* **Live CHMOD Inspector**: Selecting any directory in the CHMOD card immediately reads and displays its current octal & symbolic permissions (e.g. `755 (drwxr-xr-x)`) plus a sample file's permissions, pre-filling the interactive matrix.
+* **Updated 2026 CMS Catalog**: 17 curated, verified live packages (WordPress, PrestaShop 8.2.9, OpenCart 4.1.0.4, Joomla 6.2.2, Drupal, Nextcloud, MediaWiki 1.46, Moodle 5.1, phpMyAdmin, Adminer, Roundcube 1.7.7, Matomo, YOURLS, Laravel 13, CodeIgniter 4.7, Bootstrap 5.3.9, PHPMailer 7.5.3).
 
-### 1. Multi-Format Archive Extractor
-*   **Broad Compatibility**: Native support for `.zip` (via standard `ZipArchive`), `.rar` (via `RarArchive`), `.tar`/`.tar.gz`/`.tgz` (via `PharData`), and `.7z` (via command-line tool fallback `7z`/`7za`).
-*   **Overwrite Rules**:
-    *   `Skip`: Skips extraction for files that already exist on the server (recommended, safest mode).
-    *   `Overwrite`: Force-overwrites all existing files.
-    *   `Overwrite if Older`: Only overwrites an existing file if the file in the archive has a newer modification date.
-*   **Safe Extraction Guard**: A filter designed to protect critical configuration files (such as `.htaccess`, `.env`, index.php) from being overwritten. Can be explicitly bypassed when generated or toggled via checkbox.
+---
 
-### 2. Remote Downloader
-*   **CDN Bot Protection Bypass**: Automatically mirrors real browser User-Agent headers, preventing cURL or HTTP stream blocks from Cloudflare or standard web application firewalls.
-*   **Download Progress Modal**: Includes a dynamic overlay displaying progress percentage, processed files/bytes, and transfer speed in real time.
-*   **Pre-download Validation**: Verifies the remote file's existence and status code in the background via AJAX (Green Check mark `✔` / Red cross `✕` indicator).
+## 🚀 Key Modules Inside `unzipper_pro.php`
 
-### 3. One-Click CMS & Tools Installer
-Instantly downloads, unpacks, and launches setup wizards for **28 popular systems, libraries, and frameworks**:
-*   **CMS Platforms**: WordPress, PrestaShop, OpenCart, Magento Open Source, Joomla, Drupal, Nextcloud.
-*   **Forums, Wikis & Blogs**: phpBB, Flarum, MediaWiki, Moodle.
-*   **Databases & Web Apps**: phpMyAdmin, Adminer, FileGator, n8n, Roundcube, YOURLS, Matomo, Bitwarden, Gitea, Uptime Kuma, Taiga, Vikunja.
-*   **Frameworks & Libraries**: Laravel, Bootstrap, CodeIgniter, PHPMailer, TinyMCE.
-*   *Downloads are pre-verified via status checks before execution.*
-
-### 4. Integrated Server Diagnostics (Diagnostics Tab)
-Live diagnostics are built directly into the **PHP Server Parameters** card inside `unzipper_pro.php` (no extra files needed):
-*   Current PHP Version (verified against minimal requirements).
-*   Extension status: `ZipArchive`, `RarArchive`, `Zlib`, `Phar` (`PharData`).
-*   Security limitations: `allow_url_fopen`, cURL availability, OpenSSL support, maximum execution time (`max_execution_time`), and maximum upload size (`upload_max_filesize`).
-*   Multilingual indicators showing recommended vs active states.
-
-### 5. Recursive Permissions Changer (CHMOD Matrix)
-*   Interactive, visual permissions matrix for Owner, Group, and Others (Read, Write, Execute).
-*   Enables recursive CHMOD adjustments, applying unique permissions separately to directories (e.g. `755`) and files (e.g. `644`) within any chosen path.
-
-### 6. Directory Compressor
-*   Quickly compresses multiple subfolders and files into a single `.zip` archive with customizable names.
-*   Ideal for creating instant backups of your site before applying updates.
-
-### 7. Secure Bulk File Deleter
-*   Lists all items in the working directory (excluding system/hidden folders).
-*   **Multi-select**: Check multiple files and folders to delete simultaneously.
-*   **Modal Dialog Confirmation**: Replaces default browser popups with custom dark-themed confirm overlays.
-*   Provides detailed feedback reporting which files were deleted or failed (due to folder permission blocks).
+1. **Multi-Format Archive Extractor**: Extracts `.zip`, `.tar`, `.tar.gz`/`.tgz`, `.rar`, and `.7z` with live progress, overwrite controls (`Skip`, `Overwrite`, `Overwrite if Older`), and automatic post-extraction CHMOD.
+2. **Recursive CHMOD Manager + Live Inspector**: Inspects current folder/file permissions on selection and applies custom permissions recursively using an interactive visual matrix.
+3. **Directory Compressor (ZIP)**: Packs any subfolder or the entire working directory into a timestamped `.zip` archive directly on the server.
+4. **Remote URL Downloader**: Downloads archives directly from any public `http`/`https` URL to your hosting with full SSL verification and SSRF protection.
+5. **1-Click CMS Installer**: Downloads, extracts, and sets permissions (`755`/`644`) for 17 popular CMS platforms, database tools, and frameworks in one click.
+6. **Bulk File & Folder Deleter**: Multi-select deletion with confirmation modal and detailed summary.
+7. **Live PHP Server Parameters** *(optional)*: Inspects PHP version, `memory_limit`, `max_execution_time`, `upload_max_filesize`, `post_max_size`, `ZipArchive`, and `Zlib`.
 
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/megaunzipper-view.jpg" alt="MegaUnzipper View">
+  <img src="https://raw.githubusercontent.com/KastjelPL/MegaUnzipper-Pro/main/images/megaunzipper-view.jpg" alt="MegaUnzipper Pro Panel View">
 </p>
 
-## 🔒 Advanced Security Core
+## 🔒 Security Architecture (v2.0 Hardening)
 
-*   **IP Address Locking**: Locks access exclusively to the creator's IP address.
-*   **Session Guard**: Prevents session hijacking by verifying browser User-Agents and blocks CSRF threats using unique, cryptographically secure session-bound POST tokens.
-*   **Self-Destruct Sequence (Dead Man's Switch)**:
-    *   *Automatic (Time Bomb)*: Deletes the script automatically after a defined timeframe (e.g., 1, 3, or 24 hours).
-    *   *Manual*: Footer button triggers immediate deletion of the script after custom modal confirmation.
-*   **Traces Cleanup**: Upon self-destruction, it recursively wipes out the local hidden `.sessions` folder containing session data and logs, leaving no trace behind.
+`unzipper_pro.php` is designed as a **temporary** webmaster utility that should always be deleted after use. Version 2.0 adds multiple defense-in-depth layers:
 
----
-
-## 🛠️ How to Customize and Download `unzipper_pro.php`
-
-1.  **Language selection**: Use the dropdown with flag icons at the top of the generator wizard to choose the script's default language. Available translations:
-    *   🇺🇸 English (EN)
-    *   🇵🇱 Polski (PL)
-    *   🇩🇪 Deutsch (DE)
-    *   🇪🇸 Español (ES)
-    *   🇫🇷 Français (FR)
-    *   🇮🇹 Italiano (IT)
-    *   🇵🇹 Português (PT)
-    *   *Note: Only the chosen language dataset is injected into the PHP script to keep the final output lightweight and standalone.*
-2.  **Define Password**: Set a strong master password for login. Use the visibility eye icon to reveal the password.
-3.  **Set Auto-Deletion (Time Bomb)**: Select how long the script should remain active on your host (e.g., 1 hour, 3 hours, 24 hours, or disable it).
-4.  **Extra Hardening**:
-    *   **Lock to my IP**: Check this to block access from any IP address other than your own.
-    *   **Safe Extraction**: Protects configuration files (like `.env`, `.htaccess`) from being overwritten (highly recommended).
-5.  **Generate**: Click the **Generate & Download Script** button. The file `unzipper_pro.php` is compiled on the fly and downloaded instantly.
+* **Local Bcrypt Hashing**: Passwords never leave your browser. The generator creates a strong random 16-character password by default and embeds only its `$2y$10$` Bcrypt hash.
+* **IP-Based Brute-Force Lockout**: Failed login attempts are tracked per hashed IP inside `.sessions/.ratelimit.json` (5 attempts → 15-minute lockout + `0.5s` delay), preventing cookie-clearing bypasses.
+* **Protected `.sessions/` Directory**: Created with `0700` permissions (fallback `0750`) along with an auto-generated `.htaccess` (`Require all denied` / `Deny from all`) and `index.php`. Audit logs live inside `.sessions/` and are wiped automatically on self-destruct.
+* **Authenticated Endpoints & SSRF Protection**: AJAX endpoints (`?get_progress=1`, `?get_chmod=1`, `?check_url=1`) strictly require an active authenticated session. External URLs are validated to allow only public `http`/`https` targets (blocking `localhost`, private, and reserved IP ranges) with SSL verification enabled.
+* **Strict Path Traversal & Anti Zip-Slip**: Rejects `..` path segments, absolute paths, NUL bytes, and symlinks. **Safe Extraction** protects `.htaccess`, `.htpasswd`, `.env`, `.user.ini`, and `.php*`/`.phtml`/`.phar` across **all archive formats** unless explicitly overridden via checkbox.
+* **Session & Privacy Hardening**: `session_regenerate_id(true)` on login, `HttpOnly` + `SameSite=Strict` cookies, User-Agent binding, CSRF tokens on all POST actions (including login), plus `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and `noindex, nofollow`.
+* **Dead Man's Switch (Auto Self-Destruct)**: Automatically deletes the script, `.sessions/`, and logs after the chosen lifetime (default: 24 hours), plus a 1-click manual **Self-Destruct** button in the footer.
 
 ---
 
-## 📦 Deployment Guide
+## 🛠️ How to Use
 
-1.  Upload the compiled `unzipper_pro.php` file to the directory you want to manage on your web server.
-2.  Access the file in your web browser, e.g., `https://yourdomain.com/unzipper_pro.php`.
-3.  Enter the master password defined during generation.
-4.  Perform archive extractions, remote downloads, or software installations.
-5.  Once finished, click the red **Self-Destruct** button in the footer and confirm. The script and the `.sessions` folder will be completely wiped from your server.
+1. Open **[https://megaunzipper.megadesign.pl](https://megaunzipper.megadesign.pl/)** (or open `index.html` locally in any browser).
+2. Set your username, password (or keep the generated strong password), interface language (`PL`, `EN`, `DE`, `ES`, `FR`, `IT`, `PT`), and auto-destruction timer.
+3. Click **Download `unzipper_pro.php`**.
+4. Upload `unzipper_pro.php` (and your `.zip` archive if extracting) via FTP to the target directory on your hosting.
+5. Open `https://yourdomain.com/unzipper_pro.php`, log in, perform your tasks, and click **Self-Destruct** when finished.
 
 ---
 
-## 💻 Running the Wizard Locally
+## 📁 Project Structure (Zero Build Required)
 
-**Prerequisite**: Node.js (version 18+)
+```text
+├── index.html            # Main generator page (PL/EN)
+├── .htaccess             # Production HTTPS redirect, HSTS, strict CSP & security headers
+├── robots.txt            # Crawler instructions
+├── sitemap.xml           # Sitemap for megaunzipper.megadesign.pl
+├── css/
+│   └── style.css         # Responsive 1920px dark UI (system fonts only)
+├── js/
+│   ├── app.js            # Frontend controller, i18n & password generator
+│   ├── bcrypt.min.js     # Local client-side bcryptjs UMD bundle
+│   ├── language-packs.js # 7 language packs for generated PHP
+│   └── php-template.js   # Hardened unzipper_pro.php v2.0.0 compiler
+└── images/
+    ├── favicon.svg       # Brand SVG favicon
+    ├── og-image.png      # Open Graph preview image
+    ├── logo.jpg          # Brand logo
+    ├── hero.jpg          # README hero preview
+    ├── generator.jpg     # README generator preview
+    ├── megaunzipper-view.jpg # README PHP panel preview
+    └── btn-download.png  # README CTA button
+```
 
-1.  Install dependencies:
-    ```bash
-    npm install
-    ```
-2.  Set up local environment parameters:
-    ```bash
-    cp .env.example .env.local
-    ```
-3.  Run the Vite development server:
-    ```bash
-    npm run dev
-    ```
-4.  Compile production-ready assets:
-    ```bash
-    npm run build
-    ```
+---
+
+## 📜 License
+
+Released under the **GNU General Public License v3.0** ([LICENSE](LICENSE)).  
+Engineered by **Maciej Łukasik** — [megadesign.pl](https://megadesign.pl)

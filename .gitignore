@@ -1,8 +1,5 @@
-node_modules/
-build/
-dist/
-coverage/
+# Local generated test scripts (do not commit personal credentials/hashes)
+unzipper_pro.php
+.sessions/
 .DS_Store
-*.log
-.env*
-!.env.example
+Thumbs.db

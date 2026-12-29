@@ -1,43 +1,578 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- SEO and Indexing -->
-    <title>MegaUnzipper Pro: Online Archive Extractor and 1-Click CMS Installer</title>
-    <meta name="description" content="Say goodbye to slow FTP transfers. Meet MegaUnzipper Pro – a clean, robust, and secure PHP script to manage server-side archives and deploy packages at lightning speed." />
-    <meta name="keywords" content="MegaUnzipper, unzipper php, extract zip php, cms installer php, php unzipper pro, server diagnostics, dead mans switch php" />
-    <meta name="robots" content="index, follow" />
-    
-    <!-- Open Graph (Facebook, LinkedIn, Discord etc.) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="MegaUnzipper Pro: Online Archive Extractor and 1-Click CMS Installer" />
-    <meta property="og:description" content="Say goodbye to slow FTP transfers. Meet MegaUnzipper Pro – a clean, robust, and secure PHP script to manage server-side archives and deploy packages at lightning speed." />
-    <meta property="og:url" content="https://megadesign.pl/megadesign/megaunzipper" />
-    <meta property="og:site_name" content="MegaUnzipper Pro" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content="https://megadesign.pl/megadesign/megaunzipper/og-image.png" />
-    
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MegaUnzipper Pro: Online Archive Extractor and 1-Click CMS Installer" />
-    <meta name="twitter:description" content="Say goodbye to slow FTP transfers. Meet MegaUnzipper Pro – a clean, robust, and secure PHP script to manage server-side archives and deploy packages at lightning speed." />
-    <meta name="twitter:image" content="https://megadesign.pl/megadesign/megaunzipper/og-image.png" />
-    
-    <!-- Tab theme coloring -->
-    <meta name="theme-color" content="#06040a" />
-    
-    <!-- Google Fonts for Outfit and Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO & Indexing -->
+  <title>MegaUnzipper Pro v2.0 — Generator skryptu PHP do rozpakowywania ZIP i instalacji CMS</title>
+  <meta name="description" content="Wygeneruj bezpieczny, jednoplikowy skrypt PHP do błyskawicznego rozpakowywania archiwów ZIP/TAR/RAR/7z, zmiany uprawnień CHMOD oraz instalacji WordPress, PrestaShop i innych CMS jednym kliknięciem." />
+  <meta name="keywords" content="MegaUnzipper, unzipper php, rozpakowywanie zip php, extract zip php, cms installer php, chmod php, bezpieczny unzipper" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://megaunzipper.megadesign.pl/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MegaUnzipper Pro v2.0 — Online PHP Archive Extractor & 1-Click CMS Installer" />
+  <meta property="og:description" content="Generate a secure, single-file PHP script to extract archives, fix CHMOD permissions, and deploy CMS platforms directly on your hosting in seconds." />
+  <meta property="og:url" content="https://megaunzipper.megadesign.pl/" />
+  <meta property="og:site_name" content="MegaUnzipper Pro" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://megaunzipper.megadesign.pl/images/og-image.png" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MegaUnzipper Pro v2.0 — PHP Archive Extractor & CMS Installer" />
+  <meta name="twitter:description" content="Generate a secure, single-file PHP script to manage server archives, CHMOD permissions, and 1-click CMS deployments." />
+  <meta name="twitter:image" content="https://megaunzipper.megadesign.pl/images/og-image.png" />
+
+  <meta name="theme-color" content="#070a14" />
+
+  <!-- Brand Logo SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+  <link rel="stylesheet" href="css/style.css?v=2.0.3" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="20" x2="40" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#38bdf8"/>
+              <stop offset="0.45" stop-color="#6366f1"/>
+              <stop offset="0.9" stop-color="#ec4899"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#logoGrad)" d="M24.2,26.1c.5-.7.9-1.5,1.6-2.1v2.4c0,.3-.3.5-.5.7l-9.6,5.6-.5.3v2.3l2.5-1.5,5.2-3,4.9-2.8v-5c.4-.2.8-.3,1.3-.3v5.6c0,.2-.1.5-.3.6l-3.4,2-10.3,5.9c-.2,0-.5.3-.6.2l-2.6-1.4L.4,28.9c-.2-.1-.4-.4-.4-.6V11.8c0-.3.1-.5.4-.7l3.8-2.2,3.2-1.8,6.8-3.9c.2-.1.5-.1.7,0l8,4.6,3.8,2.2,1.9,1c.2.1.5.3.5.6v6.4l-1.3.4v-5.7s-4.3,2.5-4.3,2.5l2.1,1.2c.2.1.3.3.3.5v2.6c-1,.6-1.7,1.4-2.4,2.4l-8.7,5c-.1,0-.3,0-.4,0l-4.8-2.8-3.5-2-1.1.6,3.2,1.8,6.3,3.7,8-4.6c-.4,1.2-1,3.1,0,3.5.4.2.9,0,1.2-.3l.5-.8h0ZM14.4,18.8c.2.1.4,0,.5-.1l9.8-5.6,2.4-1.4-5-2.9-7.6-4.4-9.8,5.7-2.8,1.6,4.4,2.5,3.6,2,4.4,2.6h0ZM3.6,22.2l1.3-.7-1.3-.8c0,0-.2-.2-.3-.3v-3.4c0-.2.1-.4.3-.5l2.2-1.2-2-1.1-2.3-1.4v15.2l3.6,2.1,9.1,5.2v-2.2l-2.2-1.3-8-4.6c-.3-.2-.5-.5-.5-.9v-3.6c0-.1.2-.3.3-.4h0ZM15.2,22.1l8.9-5.1-1.8-1.1-7.1,4v2.2h0ZM14,22.1v-2.2l-7.1-4-1.8,1.1,2.9,1.7,6,3.4h0Z"/>
+          <path fill="url(#logoGrad)" d="M34.1,21.6c-2.7-.3-5.6-.2-8,1.1-1.3.7-2.2,2.1-2.9,3.5,0,0-.2.1-.3.1.3-3,2-5.7,4.8-6.9,1.4-.6,2.8-.8,4.3-.9h2.1v-2.5l5.8,3.7s.1.1.1.1v.2c0,0-2,1.2-2,1.2l-3.6,2.4h-.2c0,0-.1-.1-.1-.2v-2h0Z"/>
+          <path fill="url(#logoGrad)" d="M22.4,12.1l-7.8,4.5-1.7-.9-6.3-3.6c-.1,0-.2-.3-.2-.4s.1-.3.3-.4l7.7-4.5c.2-.1.4,0,.6,0l3.7,2.2,3.8,2.2c.1,0,.3.3.3.4,0,.1,0,.4-.2.5h0Z"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">MegaUnzipper <span class="accent">Pro</span></span>
+          <span class="version-pill">v2.0.0</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#how-it-works" data-i18n="nav_how">Jak to działa</a>
+        <a href="#generator" data-i18n="nav_generator">Generator</a>
+        <a href="#features" data-i18n="nav_features">Możliwości</a>
+        <a href="#requirements" data-i18n="nav_req">Wymagania</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/KastjelPL/MegaUnzipper-Pro" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="pl">PL</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="btnMobileMenu" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileNavDrawer" class="mobile-nav hidden" aria-label="Mobile navigation">
+      <a href="#how-it-works" data-i18n="nav_how">Jak to działa</a>
+      <a href="#generator" data-i18n="nav_generator">Generator</a>
+      <a href="#features" data-i18n="nav_features">Możliwości</a>
+      <a href="#requirements" data-i18n="nav_req">Wymagania</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span data-i18n="hero_badge">Wersja 2.0 — 100% lokalny generator w przeglądarce</span>
+        </div>
+        <h1>
+          <span data-i18n="hero_title_1">Rozpakowuj archiwa i instaluj CMS</span><br />
+          <span class="gradient-text" data-i18n="hero_title_2">bezpośrednio na serwerze w sekundę</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          Zamiast wgrywać tysiące plików przez wolne FTP, wygeneruj jeden zabezpieczony plik PHP. Rozpakuj paczkę ZIP, ustaw CHMOD lub zainstaluj WordPress / PrestaShop jednym kliknięciem — a po pracy usuń skrypt jednym przyciskiem.
+        </p>
+
+        <div class="cms-strip">
+          <span class="cms-strip-label" data-i18n="hero_cms_label">Automatyczna instalacja 1-kliknięciem</span>
+          <div class="cms-logos">
+            <span class="cms-item" title="WordPress">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg>
+              <span>WordPress</span>
+            </span>
+            <span class="cms-item" title="Laravel">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></svg>
+              <span>Laravel</span>
+            </span>
+            <span class="cms-item" title="PrestaShop">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.558 1.034C5.174 1.034 0 6.21 0 12.592c0 1.258.201 2.47.574 3.597l.002-.007a12.415 12.415 0 01.53-1.787l.011-.03c.085-.222.179-.442.277-.66l.084-.181c.08-.171.165-.34.253-.507.036-.068.07-.136.108-.203.02-.038.044-.073.064-.11.094-.166.19-.332.29-.493l.075-.114c.125-.195.256-.386.393-.573l.035-.05c.144-.193.295-.38.451-.563l.1-.118c.155-.177.315-.35.481-.517l.099-.097a10.321 10.321 0 01.546-.503c.74-2.48 3.005-4.285 5.686-4.285 1.079 0 2.152.31 3.071.873a6.017 6.017 0 012.211 2.407l.007.015.04.074v.003l.004.002a9.925 9.925 0 011.567 1.198c.04.037.081.071.12.109.002 0 .006.005.007.006l-.002-.006-.001-.004v-.003l.042-.084c.377-2.384 1.43-4.102 2.67-4.102.934 0 1.762.975 2.276 2.476l.005.016.001.002c.145.158.287.331.424.521l.007.01.021.067-.02-.078c-1.542-4.569-5.863-7.857-10.952-7.857zM9.927 5.477C7.586 5.52 5.34 7.132 4.574 9.365l-.012.034a10.14 10.14 0 011.315-.895c2.806-1.656 6.479-1.646 9.278.016-.895-1.653-2.631-2.819-4.5-3.004a5.14 5.14 0 00-.728-.039zm9.834.5a1.36 1.36 0 00-.39.067c-1.265.562-1.719 2.073-2.031 3.303l-.016.072c.365-.62.808-1.215 1.396-1.642.835-.687 2.105-.655 2.916.053.308.326.141.008.031-.22-.342-.75-1.025-1.653-1.906-1.634zM12.35 8.315l-1.07 3.27-.002.005-.006.002-4.498 1.112h-.009l4.456 1.087c.105.11.227.205.36.28h.002c.042.024.085.045.129.065l.01.005c.041.018.083.033.126.047l.021.008c.04.013.08.023.12.032l.033.008a1.677 1.677 0 00.318.033 1.546 1.546 0 001.43-.948c.08-.186.123-.39.123-.604v-.011l-.001-.012c-.001-.054-.004-.107-.01-.16l-.001-.002a1.506 1.506 0 00-.026-.153l-.001-.004a1.511 1.511 0 00-.096-.288v-.003a1.521 1.521 0 00-.348-.49v-.003zm3.148.626c.048 1.008.036 2.046-.1 3.057-.17 2.018-1.19 3.798-1.972 5.616l-.03.08-.035.086c1.51-1.522 3.17-3.04 3.969-5.082.383-.636.118-1.342-.115-1.976-.17-.877-1.069-1.278-1.717-1.781zm1.791 1.428c.69 1.716.85 3.707.091 5.43-.49 1.368-1.587 2.463-1.874 3.905.73.115 1.468.176 2.21.186 2.166.029 4.332-.42 6.284-1.365-2.04-2.869-4.121-5.755-6.711-8.156z"/></svg>
+              <span>PrestaShop</span>
+            </span>
+            <span class="cms-item" title="Drupal">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.78 5.113C14.09 3.425 12.48 1.815 11.998 0c-.48 1.815-2.09 3.425-3.778 5.113-2.534 2.53-5.405 5.4-5.405 9.702a9.184 9.185 0 1018.368 0c0-4.303-2.871-7.171-5.405-9.702M6.72 16.954c-.563-.019-2.64-3.6 1.215-7.416l2.55 2.788a.218.218 0 01-.016.325c-.61.625-3.204 3.227-3.527 4.126-.066.186-.164.18-.222.177M12 21.677a3.158 3.158 0 01-3.158-3.159 3.291 3.291 0 01.787-2.087c.57-.696 2.37-2.655 2.37-2.655s1.774 1.988 2.367 2.649a3.09 3.09 0 01.792 2.093A3.158 3.158 0 0112 21.677m6.046-5.123c-.068.15-.223.398-.431.405-.371.014-.411-.177-.686-.583-.604-.892-5.864-6.39-6.848-7.455-.866-.935-.122-1.595.223-1.94C10.736 6.547 12 5.285 12 5.285s3.766 3.574 5.336 6.016c1.57 2.443 1.029 4.556.71 5.253"/></svg>
+              <span>Drupal</span>
+            </span>
+            <span class="cms-item" title="Joomla">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.719 14.759L14.22 17.26l-2.37 2.37-.462.466c-1.368 1.365-3.297 1.83-5.047 1.397-.327 1.424-1.604 2.49-3.13 2.49C1.438 23.983 0 22.547 0 20.772c0-1.518 1.055-2.789 2.469-3.123-.446-1.76.016-3.705 1.396-5.08l.179-.18 2.37 2.37-.184.181c-.769.779-.769 2.024 0 2.789.771.78 2.022.78 2.787 0l.465-.465 2.367-2.371 2.502-2.506 2.368 2.372zm.924 6.652c-1.822.563-3.885.12-5.328-1.318l-.18-.185 2.365-2.369.18.184c.771.768 2.018.768 2.787 0 .765-.765.769-2.01-.004-2.781l-.466-.465-2.365-2.37-2.502-2.503 2.37-2.369 2.499 2.505 2.367 2.37.464.464c1.365 1.36 1.846 3.278 1.411 5.021 1.56.224 2.759 1.56 2.759 3.18 0 1.784-1.439 3.21-3.209 3.21-1.545 0-2.851-1.096-3.135-2.565l-.013-.009zM6.975 9.461l2.508-2.505 2.37-2.369.462-.461C13.74 2.7 15.772 2.251 17.58 2.79c.212-1.561 1.555-2.775 3.179-2.775 1.772 0 3.211 1.437 3.211 3.209 0 1.631-1.216 2.978-2.79 3.186.519 1.799.068 3.816-1.35 5.234l-.182.184-2.369-2.369.184-.184c.769-.77.769-2.016 0-2.783-.766-.766-2.011-.768-2.781.003l-.462.461-2.37 2.369-2.505 2.502-2.37-2.366zm-2.653 2.647l-.461-.462C2.43 10.215 1.986 8.17 2.529 6.358 1.1 6.029.03 4.754.03 3.224.03 1.454 1.47.015 3.24.015c1.596 0 2.92 1.166 3.17 2.691 1.73-.405 3.626.065 4.979 1.415l.184.185-2.37 2.37-.183-.181c-.77-.765-2.016-.765-2.785 0-.771.781-.77 2.025-.005 2.79l.465.466 2.37 2.369 2.505 2.505-2.367 2.37-2.51-2.505-2.371-2.37v-.012z"/></svg>
+              <span>Joomla</span>
+            </span>
+            <span class="cms-item" title="Nextcloud">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.018 6.537c-2.5 0-4.6 1.712-5.241 4.015-.56-1.232-1.793-2.105-3.225-2.105A3.569 3.569 0 0 0 0 12a3.569 3.569 0 0 0 3.552 3.553c1.432 0 2.664-.874 3.224-2.106.641 2.304 2.742 4.016 5.242 4.016 2.487 0 4.576-1.693 5.231-3.977.569 1.21 1.783 2.067 3.198 2.067A3.568 3.568 0 0 0 24 12a3.569 3.569 0 0 0-3.553-3.553c-1.416 0-2.63.858-3.199 2.067-.654-2.284-2.743-3.978-5.23-3.977zm0 2.085c1.878 0 3.378 1.5 3.378 3.378 0 1.878-1.5 3.378-3.378 3.378A3.362 3.362 0 0 1 8.641 12c0-1.878 1.5-3.378 3.377-3.378zm-8.466 1.91c.822 0 1.467.645 1.467 1.468s-.644 1.467-1.467 1.468A1.452 1.452 0 0 1 2.085 12c0-.823.644-1.467 1.467-1.467zm16.895 0c.823 0 1.468.645 1.468 1.468s-.645 1.468-1.468 1.468A1.452 1.452 0 0 1 18.98 12c0-.823.644-1.467 1.467-1.467z"/></svg>
+              <span>Nextcloud</span>
+            </span>
+            <span class="cms-item" title="phpMyAdmin">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.463 3.476C6.69 5.225 7.497 7.399 7.68 9.798a12.9 12.9 0 0 1-.672 5.254 4.29 4.29 0 0 1 2.969-1.523c.05-.004.099-.006.148-.008.08-.491.47-3.45-.977-6.68-1.068-2.386-3-3.16-3.685-3.365Zm1.777.037s2.406 1.066 3.326 5.547c.607 2.955.049 4.836-.402 5.773a7.347 7.347 0 0 1 4.506-1.994c.86-.065 1.695.02 2.482.233-.1-.741-.593-3.414-2.732-5.92-3.263-3.823-7.18-3.64-7.18-3.64Zm14.817 9.701-17.92 3.049a2.284 2.284 0 0 1 1.535 2.254 2.31 2.31 0 0 1-.106.61c.055-.027 2.689-1.275 6.342-2.034 3.238-.673 5.723-.36 6.285-.273a6.46 6.46 0 0 1 3.864-3.606zm-6.213 4.078c-2.318 0-4.641.495-6.614 1.166-2.868.976-2.951 1.348-5.55 1.043C1.844 19.286 0 18.386 0 18.386s2.406 1.97 4.914 2.127c1.986.125 3.505-.822 5.315-1.414 2.661-.871 4.511-.97 6.253-.975C19.361 18.116 24 19.353 24 19.353s-2.11-1.044-5.033-1.72a13.885 13.885 0 0 0-3.123-.34Z"/></svg>
+              <span>phpMyAdmin</span>
+            </span>
+            <span class="cms-item" title="Adminer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.521 8.297a.53.53 0 0 1-.53.53.53.53 0 0 1-.531-.53.53.53 0 0 1 .53-.53.53.53 0 0 1 .531.53zm-1.085-6.122c-.264-.008-.438.01-.438.01l.076.836s.577-.045 1.12.107c.272.076.521.198.689.369.167.17.277.382.277.758 0 .196-.052.296-.139.39a.964.964 0 0 1-.378.232c-.312.113-.65.116-.65.116l-.422-.002v2.174h.84V5.758c.177-.017.25.004.517-.092.241-.087.502-.223.714-.455A1.42 1.42 0 0 0 24 4.255c0-.565-.208-1.03-.518-1.346-.31-.316-.697-.488-1.061-.59a4.193 4.193 0 0 0-.985-.144ZM17.892 3.79l-2.874 2.487 2.886 2.451.544-.64-2.14-1.817 2.133-1.846zM6.587 5.108c-1.734 0-3.302.186-4.47.5-.584.157-1.068.343-1.438.579-.37.235-.679.56-.679 1V19.747c0 .287.145.54.337.73.191.191.437.343.732.48.59.275 1.39.49 2.37.641 1.96.305 4.335.305 6.295 0 .98-.152 1.78-.366 2.37-.64.296-.138.54-.29.732-.48.191-.19.337-.444.337-.731V7.187c0-.44-.309-.765-.68-1-.37-.236-.853-.422-1.437-.579-1.167-.314-2.736-.5-4.47-.5Zm0 .84c1.672 0 3.187.185 4.25.471.533.143.953.315 1.207.476.253.161.29.274.29.292 0 .018-.037.13-.29.29-.254.162-.674.334-1.206.477-1.064.287-2.579.472-4.251.472-1.673 0-3.188-.185-4.252-.472-.532-.143-.952-.315-1.205-.476-.254-.162-.29-.273-.29-.291 0-.018.036-.13.29-.292.253-.161.673-.333 1.205-.476 1.064-.286 2.58-.471 4.252-.471Z"/></svg>
+              <span>Adminer</span>
+            </span>
+            <span class="cms-item" title="Bootstrap">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.77 11.24H9.956V8.202h2.152c1.17 0 1.834.522 1.834 1.466 0 1.008-.773 1.572-2.174 1.572zm.324 1.206H9.957v3.348h2.231c1.459 0 2.232-.585 2.232-1.685s-.795-1.663-2.326-1.663zM24 11.39v1.218c-1.128.108-1.817.944-2.226 2.268-.407 1.319-.463 2.937-.42 4.186.045 1.3-.968 2.5-2.337 2.5H4.985c-1.37 0-2.383-1.2-2.337-2.5.043-1.249-.013-2.867-.42-4.186-.41-1.324-1.1-2.16-2.228-2.268V11.39c1.128-.108 1.819-.944 2.227-2.268.408-1.319.464-2.937.42-4.186-.045-1.3.968-2.5 2.338-2.5h14.032c1.37 0 2.382 1.2 2.337 2.5-.043 1.249.013 2.867.42 4.186.409 1.324 1.098 2.16 2.226 2.268zm-7.927 2.817c0-1.354-.953-2.333-2.368-2.488v-.057c1.04-.169 1.856-1.135 1.856-2.213 0-1.537-1.213-2.538-3.062-2.538h-4.16v10.172h4.181c2.218 0 3.553-1.086 3.553-2.876z"/></svg>
+              <span>Bootstrap</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#generator" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="hero_btn_start">Wygeneruj unzipper_pro.php</span>
+          </a>
+          <a href="#how-it-works" class="btn btn-ghost" data-i18n="hero_btn_how">Jak tego użyć?</a>
+        </div>
+
+        <div class="trust-pills">
+          <span class="trust-pill" data-i18n="trust_1">Brak wysyłania haseł na serwer (Bcrypt lokalnie)</span>
+          <span class="trust-pill" data-i18n="trust_2">Auto-samozniszczenie po czasie</span>
+          <span class="trust-pill" data-i18n="trust_3">ZIP · TAR.GZ · RAR · 7z</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Quick Guide -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="steps_title">Jak to działa w 3 prostych krokach</h2>
+          <p data-i18n="steps_sub">Cały proces zajmuje mniej niż minutę — nie wymaga konsoli SSH ani dodatkowych narzędzi.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3 data-i18n="step1_title">Skonfiguruj i pobierz</h3>
+            <p data-i18n="step1_desc">Ustaw własny login, hasło oraz język w generatorze poniżej i pobierz gotowy, zahashowany plik <code>unzipper_pro.php</code>.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3 data-i18n="step2_title">Wgraj na swój serwer</h3>
+            <p data-i18n="step2_desc">Prześlij <code>unzipper_pro.php</code> (oraz np. paczkę <code>.zip</code>) przez FTP do katalogu na hostingu, w którym chcesz pracować.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3 data-i18n="step3_title">Rozpakuj i usuń skrypt</h3>
+            <p data-i18n="step3_desc">Otwórz plik w przeglądarce, zaloguj się, wykonaj operację i kliknij <strong>Samozniszczenie</strong> — skrypt posprząta po sobie wszystkie ślady.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Generator Section (Primary Workspace) -->
+    <section id="generator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="gen_title">Generator pliku unzipper_pro.php</h2>
+          <p data-i18n="gen_sub">Ustawienia są wstrzykiwane bezpośrednio w przeglądarce. Twoje hasło jest zamieniane na bezpieczny hash Bcrypt zanim pobierzesz plik.</p>
+        </div>
+
+        <div class="generator-layout">
+          <!-- Left: Form Controls -->
+          <div class="card form-card">
+            <!-- Block 1: Credentials -->
+            <div class="form-section">
+              <div class="form-section-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                </svg>
+                <span data-i18n="sec_auth">1. Dane logowania do panelu PHP</span>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="adminUser" data-i18n="lbl_user">Nazwa użytkownika</label>
+                  <input type="text" id="adminUser" class="input" value="admin" autocomplete="off" spellcheck="false" />
+                </div>
+
+                <div class="field">
+                  <label for="selectedLanguage" data-i18n="lbl_script_lang">Język interfejsu PHP</label>
+                  <select id="selectedLanguage" class="input select">
+                    <option value="pl">Polski (PL)</option>
+                    <option value="en">English (EN)</option>
+                    <option value="de">Deutsch (DE)</option>
+                    <option value="es">Español (ES)</option>
+                    <option value="fr">Français (FR)</option>
+                    <option value="it">Italiano (IT)</option>
+                    <option value="pt">Português (PT)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="rawPassword" data-i18n="lbl_pass">Hasło dostępu</label>
+                  <span id="passwordStrengthBadge" class="strength-badge strength-strong">Silne</span>
+                </div>
+                <div class="password-input-wrap">
+                  <input type="text" id="rawPassword" class="input mono" autocomplete="new-password" spellcheck="false" />
+                  <div class="password-actions">
+                    <button type="button" id="btnTogglePass" class="mini-btn" title="Pokaż / ukryj hasło" aria-label="Toggle password visibility">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </button>
+                    <button type="button" id="btnRandomPass" class="mini-btn" title="Wygeneruj losowe hasło" aria-label="Generate random password">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                    </button>
+                    <button type="button" id="btnCopyPass" class="mini-btn" title="Kopiuj hasło" aria-label="Copy password">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                  </div>
+                </div>
+                <p id="passHint" class="field-hint" data-i18n="hint_pass">Zapisz to hasło przed pobraniem — w pliku PHP zapisany zostanie wyłącznie jego skrót Bcrypt.</p>
+                <div id="weakPassAlert" class="inline-alert hidden" data-i18n="alert_weak_pass">
+                  Uwaga: to hasło jest krótkie lub zbyt proste. Zalecamy użycie minimum 10 znaków lub przycisku losowania.
+                </div>
+              </div>
+            </div>
+
+            <!-- Block 2: Expiration -->
+            <div class="form-section">
+              <div class="form-section-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span data-i18n="sec_expiry">2. Auto-samozniszczenie (Dead Man's Switch)</span>
+              </div>
+
+              <div class="field">
+                <label for="maxLifetimeSeconds" data-i18n="lbl_lifetime">Automatycznie usuń plik z serwera po:</label>
+                <select id="maxLifetimeSeconds" class="input select">
+                  <option value="3600" data-i18n="opt_1h">1 godzina (najbezpieczniej)</option>
+                  <option value="21600" data-i18n="opt_6h">6 godzin</option>
+                  <option value="43200" data-i18n="opt_12h">12 godzin</option>
+                  <option value="86400" selected data-i18n="opt_24h">24 godziny (zalecane)</option>
+                  <option value="172800" data-i18n="opt_48h">48 godzin</option>
+                  <option value="604800" data-i18n="opt_7d">7 dni</option>
+                  <option value="0" data-i18n="opt_never">Nigdy nie usuwaj (niezalecane)</option>
+                </select>
+                <div id="expiryAlert" class="inline-alert hidden" data-i18n="alert_no_expiry">
+                  Wyłączenie samozniszczenia oznacza, że zapomniany plik pozostanie na serwerze na stałe. Pamiętaj o ręcznym usunięciu po pracy.
+                </div>
+              </div>
+            </div>
+
+            <!-- Block 3: Security Toggles -->
+            <div class="form-section">
+              <div class="form-section-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span data-i18n="sec_hardening">3. Zabezpieczenia i opcje dodatkowe</span>
+              </div>
+
+              <div class="toggles-list">
+                <label class="toggle-item">
+                  <div class="toggle-copy">
+                    <span class="toggle-title" data-i18n="opt_bf_title">Ochrona Brute-Force (po IP)</span>
+                    <span class="toggle-desc" data-i18n="opt_bf_desc">Blokuje adres IP na 15 minut po 5 nieudanych próbach logowania.</span>
+                  </div>
+                  <input type="checkbox" id="enableBruteForceProtection" checked />
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+
+                <label class="toggle-item">
+                  <div class="toggle-copy">
+                    <span class="toggle-title" data-i18n="opt_safe_title">Bezpieczna ekstrakcja (Safe Extraction)</span>
+                    <span class="toggle-desc" data-i18n="opt_safe_desc">Chroni przed przypadkowym nadpisaniem plików .htaccess, .env i .php we wszystkich formatach.</span>
+                  </div>
+                  <input type="checkbox" id="enableSafeExtraction" checked />
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+
+                <label class="toggle-item">
+                  <div class="toggle-copy">
+                    <span class="toggle-title" data-i18n="opt_info_title">Zakładka „Parametry serwera PHP”</span>
+                    <span class="toggle-desc" data-i18n="opt_info_desc">Dodaje w panelu podgląd na żywo limitów RAM, czasu wykonania i rozszerzeń PHP.</span>
+                  </div>
+                  <input type="checkbox" id="enableServerInfoTab" checked />
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+
+                <label class="toggle-item">
+                  <div class="toggle-copy">
+                    <span class="toggle-title" data-i18n="opt_ssl_title">Wymuś połączenie HTTPS (SSL)</span>
+                    <span class="toggle-desc" data-i18n="opt_ssl_desc">Automatycznie przekierowuje na HTTPS — włącz, jeśli domena docelowa ma certyfikat SSL.</span>
+                  </div>
+                  <input type="checkbox" id="enforceSsl" />
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+
+                <label class="toggle-item">
+                  <div class="toggle-copy">
+                    <span class="toggle-title" data-i18n="opt_log_title">Chroniony dziennik zdarzeń (Audit Log)</span>
+                    <span class="toggle-desc" data-i18n="opt_log_desc">Zapisuje log operacji w chronionym katalogu .sessions/ (usuwany przy samozniszczeniu).</span>
+                  </div>
+                  <input type="checkbox" id="logActions" checked />
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Sticky Summary & Download -->
+          <aside class="card summary-card">
+            <div class="summary-top">
+              <div class="file-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <div>
+                  <div class="file-name">unzipper_pro.php</div>
+                  <div class="file-meta" id="fileSizeEstimate">v2.0.0 • Single-file PHP</div>
+                </div>
+              </div>
+
+              <div class="hash-box">
+                <div class="hash-label">
+                  <span data-i18n="lbl_hash">Wygenerowany hash Bcrypt (lokalnie)</span>
+                  <span id="hashStatus" class="hash-status">OK</span>
+                </div>
+                <code id="hashPreview" class="hash-value">...</code>
+              </div>
+
+              <ul class="summary-checklist" id="summaryChecklist">
+                <li data-i18n="chk_1">Izolacja katalogu (ochrona Path Traversal &amp; Zip Slip)</li>
+                <li data-i18n="chk_2">Autoryzacja wszystkich endpointów + token CSRF</li>
+                <li data-i18n="chk_3">Blokada .sessions/.htaccess + regeneracja sesji</li>
+                <li data-i18n="chk_4">Zero zewnętrznych fontów i CDN (no-referrer, noindex)</li>
+              </ul>
+            </div>
+
+            <div class="summary-actions">
+              <button type="button" id="btnDownloadPhp" class="btn btn-primary btn-full">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="btn_download_php">Pobierz unzipper_pro.php</span>
+              </button>
+
+              <button type="button" id="btnCopyPhp" class="btn btn-secondary btn-full">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="btnCopyLabel" data-i18n="btn_copy_php">Kopiuj kod PHP</span>
+              </button>
+
+              <button type="button" id="btnTogglePreview" class="btn btn-ghost btn-full btn-sm">
+                <span data-i18n="btn_preview_show">Pokaż podgląd kodu PHP</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Collapsible Code Preview -->
+        <div id="codePreviewPanel" class="code-preview-panel hidden">
+          <div class="code-preview-header">
+            <span class="mono">unzipper_pro.php — v2.0.0</span>
+            <button type="button" id="btnClosePreview" class="mini-btn" data-i18n="btn_hide">Ukryj</button>
+          </div>
+          <pre id="codePreviewContent" class="code-preview-content"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features (Concise 6 cards) -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="feat_title">Co potrafi wygenerowany skrypt?</h2>
+          <p data-i18n="feat_sub">Wszystkie podstawowe zadania webmasterskie w jednym lekkim pliku PHP.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feat-icon icon-sky">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5" rx="1"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+            </div>
+            <h3 data-i18n="f1_title">Błyskawiczna ekstrakcja</h3>
+            <p data-i18n="f1_desc">Rozpakowuj archiwa ZIP, TAR.GZ, RAR i 7z z paskiem postępu i wyborem trybu nadpisywania plików.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon icon-emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h3 data-i18n="f2_title">Rekurencyjny CHMOD</h3>
+            <p data-i18n="f2_desc">Naprawiaj uprawnienia dla całego drzewa katalogów (np. 755 foldery / 644 pliki) za pomocą wygodnej matrycy.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon icon-violet">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+            </div>
+            <h3 data-i18n="f3_title">Szybka kompresja ZIP</h3>
+            <p data-i18n="f3_desc">Spakuj dowolny podfolder lub całą stronę do nowego archiwum ZIP bezpośrednio na dysku hostingu.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon icon-amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3 data-i18n="f4_title">Instalator CMS 1-kliknięciem</h3>
+            <p data-i18n="f4_desc">Pobierz i rozpakuj aktualne wydania WordPress, PrestaShop, Joomla, Drupal, Nextcloud, phpMyAdmin, Adminer i innych.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon icon-pink">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <h3 data-i18n="f5_title">Pobieranie z zewnętrznego URL</h3>
+            <p data-i18n="f5_desc">Ściągaj duże archiwa prosto z innego serwera na swój hosting z pełną weryfikacją SSL.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon icon-rose">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3 data-i18n="f6_title">Samozniszczenie i higiena</h3>
+            <p data-i18n="f6_desc">Zegar bezpieczeństwa automatycznie skasuje skrypt, folder sesji i logi po wybranym czasie lub na jedno kliknięcie.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requirements & Security Summary (Compact 2-column) -->
+    <section id="requirements" class="section">
+      <div class="container">
+        <div class="two-col-info">
+          <!-- Hosting Requirements -->
+          <div class="card info-card">
+            <h2 data-i18n="req_title">Zalecane wymagania hostingu</h2>
+            <p class="muted-lead" data-i18n="req_sub">Skrypt działa na standardowych hostingach współdzielonych — bez dostępu do <code>shell_exec</code>.</p>
+            <table class="req-table">
+              <thead>
+                <tr>
+                  <th data-i18n="tbl_param">Parametr</th>
+                  <th data-i18n="tbl_rec">Zalecane</th>
+                  <th data-i18n="tbl_why">Po co?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">PHP</td>
+                  <td><span class="badge-ok">&ge; 8.1</span></td>
+                  <td data-i18n="req_php">Szybkość i bezpieczeństwo</td>
+                </tr>
+                <tr>
+                  <td class="mono">ZipArchive</td>
+                  <td><span class="badge-ok" data-i18n="req_enabled">Włączone</span></td>
+                  <td data-i18n="req_zip">Obsługa plików .zip</td>
+                </tr>
+                <tr>
+                  <td class="mono">Zlib</td>
+                  <td><span class="badge-ok" data-i18n="req_enabled">Włączone</span></td>
+                  <td data-i18n="req_zlib">Dekompresja strumieni</td>
+                </tr>
+                <tr>
+                  <td class="mono">memory_limit</td>
+                  <td><span class="badge-ok">&ge; 128M</span></td>
+                  <td data-i18n="req_mem">Duże paczki (256M+ lepiej)</td>
+                </tr>
+                <tr>
+                  <td class="mono">max_execution_time</td>
+                  <td><span class="badge-ok">&ge; 60s</span></td>
+                  <td data-i18n="req_time">Tysiące małych plików</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Built-in Security v2.0 -->
+          <div class="card info-card">
+            <h2 data-i18n="sec_box_title">Zabezpieczenia wbudowane w v2.0</h2>
+            <p class="muted-lead" data-i18n="sec_box_sub">Pamiętaj: skrypt jest narzędziem tymczasowym — po zakończeniu prac zawsze użyj przycisku samozniszczenia.</p>
+            <ul class="sec-list">
+              <li>
+                <strong data-i18n="s1_t">Hashowanie Bcrypt + blokada IP</strong>
+                <span data-i18n="s1_d">Hasło nie jest zapisane jawnym tekstem, a nieudane próby logowania są limitowane per adres IP.</span>
+              </li>
+              <li>
+                <strong data-i18n="s2_t">Pełna izolacja katalogu (Anti Zip-Slip)</strong>
+                <span data-i18n="s2_d">Blokada ścieżek <code>../</code>, symlinków oraz ochrona <code>.htaccess</code> / <code>.env</code> / <code>.php</code> dla wszystkich formatów.</span>
+              </li>
+              <li>
+                <strong data-i18n="s3_t">Chroniony folder .sessions</strong>
+                <span data-i18n="s3_d">Automatyczny plik <code>.htaccess</code> blokuje dostęp z przeglądarki do sesji, logów i plików tymczasowych.</span>
+              </li>
+              <li>
+                <strong data-i18n="s4_t">Brak wycieku adresu i brak indeksowania</strong>
+                <span data-i18n="s4_d">Wyłącznie fonty systemowe, nagłówki <code>no-referrer</code>, <code>X-Frame-Options: DENY</code> oraz <code>noindex</code>.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>
+        MegaUnzipper Pro v2.0.0 &bull;
+        <span data-i18n="footer_by">Autor: Maciej Łukasik</span> &bull;
+        <a href="https://megadesign.pl" target="_blank" rel="noopener noreferrer">megadesign.pl</a>
+      </span>
+      <span class="footer-links">
+        <a href="https://github.com/KastjelPL/MegaUnzipper-Pro" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Local scripts only (zero Node.js, zero external CDN) -->
+  <script src="js/bcrypt.min.js?v=2.0.2" defer></script>
+  <script src="js/language-packs.js?v=2.0.2" defer></script>
+  <script src="js/php-template.js?v=2.0.2" defer></script>
+  <script src="js/app.js?v=2.0.2" defer></script>
+</body>
 </html>
